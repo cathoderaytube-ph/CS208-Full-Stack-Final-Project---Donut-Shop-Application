@@ -1,23 +1,342 @@
-extends layout
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="description" content="Downtown Donuts - family-owned donut and coffee shop serving downtown since 1992.")
+    title Downtown Donuts | Fresh Donuts &amp; Coffee Since 1992
+    link(rel="stylesheet" href="styles.css")
+    script(src="index.js" defer)
 
-block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  body
+    a.skip-link(href="#main") Skip to main content
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+    //- ============ HEADER / NAV ============
+    header.site-header
+      .container.header-inner
+        a.brand(href="#home" data-route="home" aria-label="Downtown Donuts home")
+          svg.brand-logo(viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle")
+            title#logoTitle Downtown Donuts logo: a frosted donut with sprinkles
+            circle(cx="32" cy="32" r="28" fill="#E3A16F")
+            path(d="M32 8a24 24 0 0 1 24 24c0 4-3 5-6 3s-5 2-8 1-4-4-7-3-5 4-8 2-4-4-7-2-6 0-6-3A24 24 0 0 1 32 8z" fill="#E98AA6")
+            circle(cx="32" cy="32" r="9" fill="var(--color-cream)")
+            rect(x="20" y="16" width="6" height="2" rx="1" fill="#fff" transform="rotate(-25 23 17)")
+            rect(x="38" y="15" width="6" height="2" rx="1" fill="#F7D36B" transform="rotate(30 41 16)")
+            rect(x="44" y="26" width="6" height="2" rx="1" fill="#8FC7E8" transform="rotate(-10 47 27)")
+            rect(x="14" y="27" width="6" height="2" rx="1" fill="#8FC7E8" transform="rotate(20 17 28)")
+          span.brand-name Downtown #[strong Donuts]
+
+        button.nav-toggle(type="button" aria-expanded="false" aria-controls="primaryNav")
+          span.nav-toggle-bar(aria-hidden="true")
+          span.visually-hidden Open menu
+
+        nav#primaryNav.primary-nav(aria-label="Primary")
+          ul
+            li: a(href="#home" data-route="home") Home
+            li: a(href="#menu" data-route="menu") Menu
+            li: a(href="#about" data-route="about") About Us
+            li: a(href="#comments" data-route="comments") Comments
+            li: a.btn.btn-small(href="#order") Order Online
+
+    main#main(tabindex="-1")
+
+      //- ============ LANDING PAGE ============
+      section#page-home.page(data-page="home" aria-labelledby="homeTitle")
+        section.hero
+          .container.hero-inner
+            .hero-text.reveal
+              p.eyebrow Family-owned since 1992
+              h1#homeTitle Warm donuts.#[br]Good coffee.#[br]#[span.accent Downtown.]
+              p.lead Lorem ipsum dolor sit amet, consectetur adipiscing elit. Hand-cut, glazed, and served fresh every morning to the neighborhood we love.
+              .hero-actions
+                a.btn(href="#menu" data-route="menu") See the Menu
+                a.btn.btn-outline(href="#order") Order Online
+            figure.hero-art.reveal
+              svg(viewBox="0 0 300 300" role="img" aria-labelledby="heroArtTitle")
+                title#heroArtTitle Illustration of a stack of three frosted donuts next to a steaming coffee cup
+                circle(cx="150" cy="150" r="140" fill="var(--color-peach-light)")
+                g
+                  ellipse(cx="130" cy="235" rx="70" ry="22" fill="#C98552")
+                  ellipse(cx="130" cy="228" rx="70" ry="20" fill="#E3A16F")
+                  ellipse(cx="130" cy="225" rx="60" ry="14" fill="#6B3E2E")
+                  ellipse(cx="130" cy="225" rx="16" ry="5" fill="#C98552")
+                  ellipse(cx="130" cy="190" rx="70" ry="22" fill="#C98552")
+                  ellipse(cx="130" cy="183" rx="70" ry="20" fill="#E3A16F")
+                  ellipse(cx="130" cy="180" rx="60" ry="14" fill="#E98AA6")
+                  ellipse(cx="130" cy="180" rx="16" ry="5" fill="#C98552")
+                  ellipse(cx="130" cy="145" rx="70" ry="22" fill="#C98552")
+                  ellipse(cx="130" cy="138" rx="70" ry="20" fill="#E3A16F")
+                  ellipse(cx="130" cy="135" rx="60" ry="14" fill="#FFF4E6")
+                  ellipse(cx="130" cy="135" rx="16" ry="5" fill="#C98552")
+                  rect(x="95" y="130" width="8" height="3" rx="1.5" fill="#8FC7E8")
+                  rect(x="150" y="128" width="8" height="3" rx="1.5" fill="#E98AA6")
+                  rect(x="165" y="138" width="8" height="3" rx="1.5" fill="#F7D36B")
+                  rect(x="110" y="141" width="8" height="3" rx="1.5" fill="#F7D36B")
+                g
+                  rect(x="205" y="185" width="55" height="65" rx="8" fill="#FFF4E6")
+                  path(d="M260 200 q22 0 22 18 t-22 18" fill="none" stroke="#FFF4E6" stroke-width="7")
+                  rect(x="205" y="205" width="55" height="14" fill="#6B3E2E")
+                  path.steam(d="M220 175 q-8 -12 0 -24 t0 -24" fill="none" stroke="#6B3E2E" stroke-width="3" stroke-linecap="round" opacity=".5")
+                  path.steam.steam-2(d="M240 175 q-8 -12 0 -24 t0 -24" fill="none" stroke="#6B3E2E" stroke-width="3" stroke-linecap="round" opacity=".5")
+
+        section.container.features(aria-labelledby="featuresTitle")
+          h2#featuresTitle.section-title Why the neighborhood keeps coming back
+          ul.feature-grid
+            li.card.reveal
+              span.feature-icon(aria-hidden="true") 🍩
+              h3 Made fresh daily
+              p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.
+            li.card.reveal
+              span.feature-icon(aria-hidden="true") ☕
+              h3 Locally roasted coffee
+              p Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.
+            li.card.reveal
+              span.feature-icon(aria-hidden="true") 🏠
+              h3 Family-run since 1992
+              p Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
+
+        section#order.order-band(aria-labelledby="orderTitle")
+          .container.order-inner
+            div
+              h2#orderTitle Craving donuts at home?
+              p Order through your favorite delivery app and we'll get them to you warm.
+            ul.order-links
+              li
+                a.btn.btn-light(href="https://www.ubereats.com/" target="_blank" rel="noopener noreferrer")
+                  | Uber Eats
+                  span.visually-hidden  (opens in a new tab)
+              li
+                a.btn.btn-light(href="https://www.doordash.com/" target="_blank" rel="noopener noreferrer")
+                  | DoorDash
+                  span.visually-hidden  (opens in a new tab)
+              li
+                a.btn.btn-light(href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer")
+                  | Grubhub
+                  span.visually-hidden  (opens in a new tab)
+
+        section.container.visit(aria-labelledby="visitTitle")
+          h2#visitTitle.section-title Come say hi
+          .visit-grid
+            address.card
+              h3 Find us
+              p 123 Main Street#[br]Downtown, ID 83702
+              p: a(href="tel:+12085550123") (208) 555-0123
+            article.card
+              h3 Hours
+              dl.hours
+                div
+                  dt Mon – Fri
+                  dd 6:00 am – 2:00 pm
+                div
+                  dt Saturday
+                  dd 7:00 am – 3:00 pm
+                div
+                  dt Sunday
+                  dd 7:00 am – 1:00 pm
+
+      //- ============ MENU PAGE ============
+      section#page-menu.page(data-page="menu" aria-labelledby="menuTitle" hidden)
+        header.page-header
+          .container
+            h1#menuTitle Our Menu
+            p.lead Lorem ipsum dolor sit amet — fried fresh, glazed by hand.
+
+        .container
+          .menu-filters(role="group" aria-label="Filter menu by category")
+            button.chip.is-active(type="button" data-filter="all" aria-pressed="true") All
+            button.chip(type="button" data-filter="classic" aria-pressed="false") Classics
+            button.chip(type="button" data-filter="specialty" aria-pressed="false") Specialty
+            button.chip(type="button" data-filter="coffee" aria-pressed="false") Coffee &amp; Drinks
+
+          ul#menuGrid.menu-grid(aria-live="polite")
+            li.menu-item(data-category="classic")
+              article
+                header
+                  h2 Original Glazed
+                  p.price $1.75
+                p Lorem ipsum dolor sit amet, light and airy yeast donut.
+            li.menu-item(data-category="classic")
+              article
+                header
+                  h2 Chocolate Frosted
+                  p.price $2.00
+                p Consectetur adipiscing elit, rich chocolate icing.
+            li.menu-item(data-category="classic")
+              article
+                header
+                  h2 Old Fashioned
+                  p.price $1.85
+                p Sed do eiusmod tempor, crisp edges and cake center.
+            li.menu-item(data-category="classic")
+              article
+                header
+                  h2 Maple Bar
+                  p.price $2.50
+                p Ut labore et dolore magna aliqua, real maple glaze.
+            li.menu-item(data-category="specialty")
+              article
+                header
+                  h2 Huckleberry Fritter
+                  p.price $3.75
+                p Ut enim ad minim veniam, an Idaho favorite.
+                p.tag Seasonal
+            li.menu-item(data-category="specialty")
+              article
+                header
+                  h2 Boston Cream
+                  p.price $3.00
+                p Quis nostrud exercitation, vanilla custard filled.
+            li.menu-item(data-category="specialty")
+              article
+                header
+                  h2 Strawberry Sprinkle
+                  p.price $2.25
+                p Laboris nisi ut aliquip, pink icing and rainbow sprinkles.
+                p.tag Kids' pick
+            li.menu-item(data-category="specialty")
+              article
+                header
+                  h2 Dozen Box
+                  p.price $18.00
+                p Ex ea commodo consequat, mix and match any 12.
+            li.menu-item(data-category="coffee")
+              article
+                header
+                  h2 House Drip
+                  p.price $2.50
+                p Duis aute irure dolor, medium roast, free refills.
+            li.menu-item(data-category="coffee")
+              article
+                header
+                  h2 Latte
+                  p.price $4.50
+                p In reprehenderit in voluptate, hot or iced.
+            li.menu-item(data-category="coffee")
+              article
+                header
+                  h2 Cold Brew
+                  p.price $4.25
+                p Velit esse cillum dolore, steeped 18 hours.
+            li.menu-item(data-category="coffee")
+              article
+                header
+                  h2 Hot Cocoa
+                  p.price $3.00
+                p Eu fugiat nulla pariatur, topped with whipped cream.
+
+          p.menu-note
+            | Prices and items are placeholders.
+            |
+            a(href="#order") Order online
+            |  for delivery.
+
+      //- ============ ABOUT PAGE ============
+      section#page-about.page(data-page="about" aria-labelledby="aboutTitle" hidden)
+        header.page-header
+          .container
+            h1#aboutTitle Our Story
+            p.lead Three decades of early mornings, warm ovens, and familiar faces.
+
+        .container.about-intro
+          article.about-text
+            h2 From one fryer to a downtown favorite
+            p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.
+            p Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+          figure.about-art
+            svg(viewBox="0 0 240 200" role="img" aria-labelledby="shopArtTitle")
+              title#shopArtTitle Illustration of the Downtown Donuts storefront with a striped awning
+              rect(x="20" y="60" width="200" height="130" rx="6" fill="#FFF4E6")
+              path(d="M10 60 h220 l-12 -30 h-196z" fill="#6B3E2E")
+              g(fill="#E3A16F")
+                path(d="M10 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M65 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M120 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M175 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+              g(fill="#FFF4E6")
+                path(d="M37.5 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M92.5 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M147.5 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+                path(d="M202.5 60 h27.5 v14 a13.75 13.75 0 0 1 -27.5 0z")
+              rect(x="40" y="100" width="80" height="60" rx="4" fill="#BFE0F0")
+              circle(cx="80" cy="130" r="16" fill="#E98AA6")
+              circle(cx="80" cy="130" r="5" fill="#BFE0F0")
+              rect(x="145" y="100" width="50" height="90" rx="4" fill="#6B3E2E")
+              circle(cx="185" cy="148" r="3" fill="#F7D36B")
+
+        section.container(aria-labelledby="timelineTitle")
+          h2#timelineTitle.section-title Milestones
+          ol.timeline
+            li.reveal
+              time(datetime="1992") 1992
+              h3 Doors open
+              p Lorem ipsum dolor sit amet, the first batch of glazed donuts.
+            li.reveal
+              time(datetime="2001") 2001
+              h3 Coffee bar added
+              p Consectetur adipiscing elit, partnering with a local roaster.
+            li.reveal
+              time(datetime="2012") 2012
+              h3 Second generation
+              p Sed do eiusmod tempor, the kids take over the morning shift.
+            li.reveal
+              time(datetime="2026") Today
+              h3 Still family-owned
+              p Ut labore et dolore, same recipes, same corner.
+
+        section.container.values(aria-labelledby="valuesTitle")
+          h2#valuesTitle.section-title What we believe
+          ul.feature-grid
+            li.card
+              h3 Community first
+              p Lorem ipsum dolor sit amet, consectetur adipiscing.
+            li.card
+              h3 Simple ingredients
+              p Sed do eiusmod tempor incididunt ut labore.
+            li.card
+              h3 Warm welcome
+              p Ut enim ad minim veniam, quis nostrud.
+
+      //- ============ COMMENTS PAGE ============
+      section#page-comments.page(data-page="comments" aria-labelledby="commentsTitle" hidden)
+        header.page-header
+          .container
+            h1#commentsTitle Customer Comments
+            p.lead Tell us about your favorite donut, or just say hello.
+
+        .container.comments-layout
+          section.card.comment-form-card(aria-labelledby="formTitle")
+            h2#formTitle Leave a comment
+            form#commentForm(novalidate)
+              .field
+                label(for="commentName") Name
+                input#commentName(name="name" type="text" autocomplete="name" maxlength="50" required aria-describedby="nameError")
+                p#nameError.field-error(aria-live="polite")
+              .field
+                label(for="commentMessage") Comment
+                textarea#commentMessage(name="message" rows="5" maxlength="500" required aria-describedby="messageCount messageError")
+                p#messageCount.field-hint(aria-live="polite") 0 / 500 characters
+                p#messageError.field-error(aria-live="polite")
+              button#commentSubmit.btn(type="submit")
+                span.btn-label Post Comment
+              p#formStatus.form-status(role="status" aria-live="polite")
+
+          section.comment-list-section(aria-labelledby="listTitle")
+            h2#listTitle What people are saying
+            p#listStatus.list-status(role="status" aria-live="polite") Loading comments…
+            ol#commentList.comment-list
+            nav#pagination.pagination(aria-label="Comments pagination" hidden)
+              button#prevPage.btn.btn-outline.btn-small(type="button") Previous
+              p#pageInfo(aria-live="polite") Page 1 of 1
+              button#nextPage.btn.btn-outline.btn-small(type="button") Next
+
+    //- ============ FOOTER ============
+    footer.site-footer
+      .container.footer-inner
+        p.footer-brand Downtown #[strong Donuts]
+        nav(aria-label="Footer")
+          ul
+            li: a(href="#home" data-route="home") Home
+            li: a(href="#menu" data-route="menu") Menu
+            li: a(href="#about" data-route="about") About Us
+            li: a(href="#comments" data-route="comments") Comments
+        p.copyright &copy; #[span#year 2026] Downtown Donuts. Family-owned since 1992.
