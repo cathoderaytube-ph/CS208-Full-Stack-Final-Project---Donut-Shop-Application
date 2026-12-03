@@ -2,8 +2,8 @@
 -- Run with:  sudo mysql -u root -p < ./setup_scripts/create_comments_table.sql
 -- Safe to re-run: it drops and recreates the table with sample data.
 
-CREATE DATABASE IF NOT EXISTS cs208demo;
-USE cs208demo;
+CREATE DATABASE IF NOT EXISTS donut_comments;
+USE donut_comments;
 
 DROP TABLE IF EXISTS comments;
 
