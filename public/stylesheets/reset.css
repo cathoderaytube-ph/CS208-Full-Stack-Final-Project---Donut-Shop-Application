@@ -1,0 +1,72 @@
+/*
+  Minimal CSS reset
+  Ideas adapted from Josh W. Comeau, "A Modern CSS Reset"
+  https://www.joshwcomeau.com/css/custom-css-reset/  (see docs/CITATIONS.md)
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* width includes padding + border = predictable layouts */
+}
+
+/* :where() keeps specificity at 0 so component classes can override it */
+:where(*) {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* :where() keeps specificity at 0 so component classes (e.g. .timeline) can set padding */
+:where(ul[class], ol[class]) {
+  list-style: none;
+  padding: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+[hidden] {
+  display: none !important;
+}
