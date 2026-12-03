@@ -1,0 +1,45 @@
+//- Reusable template pieces, included by layout.pug
+
+//- Logo: vector recreation of the half-donut mark + Italianno wordmark
+//- Swap the SVG for the official logo file when the client provides it
+//- variant: 'on-dark' (saffron, per brand guide) | 'on-light' (dark green)
+mixin logo(variant)
+  span.logo(class=`logo--${variant || 'on-dark'}`)
+    svg.logo__mark(viewBox="0 0 120 62" aria-hidden="true" focusable="false")
+      path.logo__ring(d="M6 60A54 54 0 0 1 114 60")
+      path.logo__ring(d="M40 60A20 20 0 0 1 80 60")
+      path.logo__sprinkles(d="M15.4 48.1L18.6 53.6M16.6 40.0L22.2 36.8M26.7 32.2L29.9 26.7M33.3 19.3L39.7 19.3M46.6 15.7L52.1 18.9M58.8 12.4L64.4 15.6M73.6 15.0L73.6 21.4M83.5 19.4L89.1 22.6M92.9 28.3L96.1 33.8M100.8 40.3L100.8 46.7M101.5 50.6L107.1 53.8M29.0 45.5L29.0 51.9M36.3 34.8L41.8 31.6M53.8 25.6L59.3 28.8M72.1 27.8L77.7 31.0M86.4 45.3L89.6 39.7")
+    span.logo__word Downtown Donuts
+    span.logo__since Since 1992
+
+//- Decorative line-art donut used on menu/feature cards.
+mixin donutIcon
+  svg.donut-icon(viewBox="0 0 64 64" aria-hidden="true" focusable="false")
+    circle.donut-icon__dough(cx="32" cy="32" r="28")
+    path.donut-icon__glaze(d="M53.0 32.0L53.4 33.4L53.7 34.9L53.7 36.3L53.3 37.7L52.7 39.0L51.8 40.2L50.8 41.3L49.7 42.2L48.7 43.2L47.8 44.1L47.0 45.2L46.3 46.3L45.6 47.5L44.9 48.8L44.0 50.0L43.0 51.0L41.8 51.8L40.4 52.3L39.0 52.6L37.5 52.6L36.1 52.4L34.7 52.2L33.3 52.0L32.0 51.9L30.7 52.0L29.3 52.2L27.9 52.4L26.5 52.6L25.0 52.6L23.6 52.3L22.2 51.8L21.0 51.0L20.0 50.0L19.1 48.8L18.4 47.5L17.7 46.3L17.0 45.2L16.2 44.1L15.3 43.2L14.3 42.2L13.2 41.3L12.2 40.2L11.3 39.0L10.7 37.7L10.3 36.3L10.3 34.9L10.6 33.4L11.0 32.0L11.5 30.7L12.0 29.4L12.5 28.1L12.7 26.8L12.9 25.5L13.0 24.1L13.1 22.7L13.3 21.2L13.8 19.8L14.5 18.6L15.4 17.5L16.6 16.6L17.9 15.9L19.3 15.5L20.7 15.0L22.0 14.6L23.2 14.2L24.4 13.5L25.5 12.8L26.6 12.0L27.9 11.2L29.2 10.5L30.6 10.1L32.0 9.9L33.4 10.1L34.8 10.5L36.1 11.2L37.4 12.0L38.5 12.8L39.6 13.5L40.8 14.2L42.0 14.6L43.3 15.0L44.7 15.5L46.1 15.9L47.4 16.6L48.6 17.5L49.5 18.6L50.2 19.8L50.7 21.2L50.9 22.7L51.0 24.1L51.1 25.5L51.3 26.8L51.5 28.1L52.0 29.4L52.5 30.7L53.0 32.0Z")
+    circle.donut-icon__hole(cx="32" cy="32" r="8")
+    path.donut-icon__sprinkles(d="M49.6 30.3L52.4 33.1M47.3 43.5L44.5 46.4M35.2 50.3L39.2 50.3M20.4 44.2L23.2 47.0M15.8 37.7L13.0 40.5M15.4 22.9L18.3 25.7M20.8 14.3L23.6 17.1M35.3 15.8L39.3 15.8M40.4 21.2L44.4 21.2")
+
+//- Buttons for the delivery services. All open in a new tab (announced to screen readers).
+mixin orderLinks(modifier)
+  ul.order-links(class=modifier ? `order-links--${modifier}` : null)
+    each o in site.orderLinks
+      li
+        a.order-link(href=o.url target="_blank" rel="noopener noreferrer" class=`order-link--${o.id}`)
+          span.order-link__label Order on
+          span.order-link__service= o.service
+          span.visually-hidden  (opens in a new tab)
+
+//- Hours list, reused in the footer and on the landing page.
+mixin hoursList
+  dl.hours-list
+    each h in site.hours
+      .hours-list__row
+        dt= h.label
+        dd= h.display
+
+//- Small "Open now / Closed" badge filled in by main.js using site.hours.
+mixin openStatus
+  p.open-status(data-open-status hidden)
+    span.open-status__dot(aria-hidden="true")
+    span.open-status__text

@@ -1,0 +1,132 @@
+extends layout
+
+block scripts
+  script(src="/javascripts/menu.js" defer)
+
+block content
+  section.page-hero.page-hero--image(aria-labelledby="menu-title")
+    img.page-hero__img(src="/images/baker-twists-sm.jpg" srcset="/images/baker-twists-sm.jpg 768w, /images/baker-twists.jpg 1536w" sizes="100vw" alt="A baker dusts cinnamon sugar over fresh twisted donuts cooling on a wire rack")
+    .page-hero__overlay
+    .container.page-hero__content
+      p.eyebrow Handcrafted fresh every morning
+      h1#menu-title.page-title Our Menu
+      p.page-hero__lead Open daily &middot; Mon&ndash;Fri 6 AM&ndash;6 PM &middot; Sat&ndash;Sun 7 AM&ndash;4 PM
+
+  //- Sticky category bar + live search
+  .menu-toolbar
+    .container.menu-toolbar__inner
+      nav.menu-tabs(aria-label="Menu sections")
+        ul
+          li: a.menu-tabs__link(href="#donuts") Donuts
+          li: a.menu-tabs__link(href="#coffee") Coffee
+          li: a.menu-tabs__link(href="#other-drinks") Other drinks
+          li: a.menu-tabs__link(href="#breakfast") Breakfast
+      form.menu-search(role="search" data-menu-search)
+        label.visually-hidden(for="menu-filter") Search the menu
+        input#menu-filter.menu-search__input(type="search" placeholder="Search the menu…" autocomplete="off" aria-describedby="menu-filter-status")
+        p#menu-filter-status.visually-hidden(aria-live="polite")
+
+  .container.menu
+    //- ===== DONUTS =====
+    section#donuts.menu-section(aria-labelledby="donuts-title" data-menu-section)
+      header.menu-section__head
+        h2#donuts-title.menu-section__title Signature Donuts
+        p.menu-section__note Handcrafted fresh every morning
+      ul.menu-cards
+        each d in menu.donuts
+          li.menu-card(data-menu-item=`${d.name} ${d.description}`.toLowerCase())
+            +donutIcon
+            .menu-card__body
+              h3.menu-card__name
+                | #{d.name}
+                if d.tag
+                  span.tag= d.tag
+              p.menu-card__desc= d.description
+            p.menu-card__price= formatPrice(d.price)
+
+      aside.callout(aria-labelledby="holes-title" data-menu-item=`donut holes ${menu.donutHoles.flavors}`.toLowerCase())
+        div
+          h3#holes-title.callout__title Donut Holes
+          p.callout__text #{menu.donutHoles.flavors}. #{menu.donutHoles.note}
+        ul.callout__prices
+          each p in menu.donutHoles.prices
+            li
+              span= p.size
+              span.callout__price= formatPrice(p.price)
+
+    //- ===== COFFEE =====
+    section#coffee.menu-section(aria-labelledby="coffee-title" data-menu-section)
+      header.menu-section__head
+        h2#coffee-title.menu-section__title Coffee
+        p.menu-section__note= menu.coffee.note
+      .table-wrap
+        table.price-table
+          caption.visually-hidden Coffee prices by size: small, medium and large
+          thead
+            tr
+              th(scope="col") Drink
+              each s, i in menu.coffee.sizes
+                th.price-table__num(scope="col")
+                  abbr(title=menu.coffee.sizeNames[i])= s
+          tbody
+            each c in menu.coffee.items
+              tr(data-menu-item=`${c.name} ${c.description}`.toLowerCase())
+                th(scope="row")
+                  span.price-table__name= c.name
+                  span.price-table__desc= c.description
+                each p, i in c.prices
+                  td.price-table__num
+                    if p === null
+                      span(aria-hidden="true") &ndash;
+                      span.visually-hidden Not available in #{menu.coffee.sizeNames[i].toLowerCase()}
+                    else
+                      = formatPrice(p)
+      .addons
+        h3.addons__title Add-ons
+        ul.addons__list
+          each a in menu.coffee.addOns
+            li
+              | #{a.name}
+              span.addons__price +#{formatPrice(a.price)}
+
+    //- ===== OTHER DRINKS + BREAKFAST (side by side on wide screens) =====
+    .menu-columns
+      section#other-drinks.menu-section(aria-labelledby="other-title" data-menu-section)
+        header.menu-section__head
+          h2#other-title.menu-section__title Other Drinks
+        ul.leader-list
+          each item in menu.otherDrinks
+            li.leader-list__item(data-menu-item=item.name.toLowerCase())
+              span.leader-list__name= item.name
+              span.leader-list__dots(aria-hidden="true")
+              span.leader-list__price= formatPrice(item.price)
+
+      section#breakfast.menu-section(aria-labelledby="breakfast-title" data-menu-section)
+        header.menu-section__head
+          h2#breakfast-title.menu-section__title Breakfast Bites
+        ul.leader-list
+          each item in menu.breakfast
+            li.leader-list__item(data-menu-item=item.name.toLowerCase())
+              span.leader-list__name= item.name
+              span.leader-list__dots(aria-hidden="true")
+              span.leader-list__price= formatPrice(item.price)
+
+    p.menu-empty(data-menu-empty hidden) No menu items match your search. Try &ldquo;glazed&rdquo; or &ldquo;latte&rdquo;.
+
+    aside.menu-footer(aria-label="Catering and printable menu")
+      p.menu-footer__catering
+        em Catering available!
+        |  Call 
+        a(href=site.phoneHref)= site.phone
+        |  or email 
+        a(href=`mailto:${site.cateringEmail}`)= site.cateringEmail
+      p
+        a.btn.btn--outline-dark(href="/docs/downtown_donuts_menu.pdf" download)
+          | Download the printable menu (PDF)
+
+  section.order-band(aria-labelledby="menu-order-title")
+    .container.order-band__inner
+      .order-band__text
+        p.eyebrow Skip the line
+        h2#menu-order-title.section-title.section-title--light Order for delivery or pickup
+      +orderLinks('band')

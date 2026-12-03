@@ -1,0 +1,101 @@
+extends layout
+
+block content
+  section.page-hero.page-hero--image(aria-labelledby="about-title")
+    img.page-hero__img(src="/images/storefront-sm.jpg" srcset="/images/storefront-sm.jpg 768w, /images/storefront.jpg 1536w" sizes="100vw" alt="Morning sun on the Downtown Donuts storefront, a dark green corner shop with glowing windows")
+    .page-hero__overlay
+    .container.page-hero__content
+      p.eyebrow Family-owned since 1992
+      h1#about-title.page-title Our Story
+      p.page-hero__lead One family, one corner of downtown, and #{yearsServing} years of early mornings.
+
+  //- ===== INTRO =====
+  section.section(aria-labelledby="intro-title")
+    .container.prose-split
+      .prose-split__head.reveal
+        h2#intro-title.section-title It started with a single fryer and a lot of coffee
+      .prose-split__body.reveal
+        p.lead-para In 1992 our family opened a tiny donut counter downtown with one goal: make the kind of place where neighbors know your order before you say it.
+        p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum.
+        p Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.
+
+  //- ===== STATS (count-up animation in main.js) =====
+  section.stats(aria-label="Downtown Donuts by the numbers")
+    .container
+      ul.stats__list
+        li.stats__item.reveal
+          span.stats__num(data-count-to=yearsServing)= yearsServing
+          span.stats__label Years on Main Street
+        li.stats__item.reveal
+          span.stats__num(data-count-to="10") 10
+          span.stats__label Signature donuts
+        li.stats__item.reveal
+          span.stats__num(data-count-to="365") 365
+          span.stats__label Days a year, fresh
+        li.stats__item.reveal
+          span.stats__num 1
+          span.stats__label Family behind the counter
+
+  //- ===== TIMELINE =====
+  section.section(aria-labelledby="timeline-title")
+    .container
+      header.section-head.reveal
+        p.eyebrow.eyebrow--dark Through the years
+        h2#timeline-title.section-title From one counter to a downtown favorite
+      ol.timeline
+        li.timeline__item.reveal
+          p.timeline__when 1992
+          h3.timeline__title The first batch
+          p Downtown Donuts opens its doors. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+        li.timeline__item.reveal
+          p.timeline__when The early years
+          h3.timeline__title Becoming a morning ritual
+          p Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        li.timeline__item.reveal
+          p.timeline__when A new generation
+          h3.timeline__title Coffee joins the family
+          p Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+        li.timeline__item.reveal
+          p.timeline__when Today
+          h3.timeline__title Still family, still fresh
+          p Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+  //- ===== IMAGE + QUOTE =====
+  section.split.split--reverse(aria-labelledby="craft-title")
+    .split__media.reveal
+      img(src="/images/baker-twists-sm.jpg" srcset="/images/baker-twists-sm.jpg 768w, /images/baker-twists.jpg 1536w" sizes="(min-width: 900px) 50vw, 100vw" alt="Hands sifting cinnamon sugar over hand-twisted donuts on a cooling rack" loading="lazy" width="1536" height="1024")
+    .split__body.reveal
+      p.eyebrow.eyebrow--dark The craft
+      h2#craft-title.section-title Made by hand, every single morning
+      p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam viverra euismod odio, gravida pellentesque urna varius vitae. Sed dui lorem, adipiscing in adipiscing et, interdum nec metus.
+      blockquote.pull-quote
+        p &ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa vestibulum lacinia.&rdquo;
+        footer &mdash; Founder, Downtown Donuts
+
+  //- ===== VALUES =====
+  section.section.section--tint(aria-labelledby="values-title")
+    .container
+      header.section-head.reveal
+        p.eyebrow.eyebrow--dark What we care about
+        h2#values-title.section-title Our promise to the neighborhood
+      ul.values
+        li.values__item.reveal
+          span.values__num(aria-hidden="true") 01
+          h3.values__title Fresh, every morning
+          p Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+        li.values__item.reveal
+          span.values__num(aria-hidden="true") 02
+          h3.values__title Family recipes
+          p Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
+        li.values__item.reveal
+          span.values__num(aria-hidden="true") 03
+          h3.values__title Neighbors first
+          p Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.
+
+  section.cta-band(aria-labelledby="about-cta-title")
+    .container.cta-band__inner
+      h2#about-cta-title.section-title.section-title--light Be part of the next chapter
+      p Stop by, grab a dozen, and tell us your Downtown Donuts story.
+      .cta-band__actions
+        a.btn.btn--saffron(href="/comments") Share your story
+        a.btn.btn--outline-light(href="/menu") See the menu

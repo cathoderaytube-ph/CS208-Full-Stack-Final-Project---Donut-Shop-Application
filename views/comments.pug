@@ -1,0 +1,80 @@
+extends layout
+
+block scripts
+  script(src="/javascripts/comments.js" defer)
+
+block content
+  section.page-hero(aria-labelledby="comments-title")
+    .container.page-hero__content
+      p.eyebrow Our guestbook
+      h1#comments-title.page-title Customer Comments
+      p.page-hero__lead Tell us about your favorite donut, your usual order, or that one morning we made your day.
+
+  .container.comments-layout
+    //- ===== FORM =====
+    section.comment-form-card(aria-labelledby="form-title")
+      h2#form-title.card-title Leave a comment
+      //- novalidate + no maxlength: we run our own checks so messages match the server's,
+      //- and an over-long paste is shown (counter goes over) instead of silently truncated.
+      //- The server re-validates everything; this form is a convenience, not the gatekeeper.
+      form#comment-form.comment-form(action="/api/comments" method="post" novalidate data-name-max="50" data-comment-max="500")
+        //- Error summary for problems not tied to one field (server down, duplicate, rate limit).
+        .form-alert(data-form-alert role="alert" hidden)
+
+        .field
+          label.field__label(for="comment-name") Your name
+          input#comment-name.field__input(type="text" name="name" autocomplete="name" required aria-describedby="comment-name-hint comment-name-error")
+          p#comment-name-hint.field__hint Up to 50 characters
+          p#comment-name-error.field__error(data-error-for="name")
+
+        .field
+          .field__label-row
+            label.field__label(for="comment-body") Your comment
+            span#comment-count.field__count(aria-live="polite" aria-atomic="true") 0 / 500
+          textarea#comment-body.field__input.field__textarea(name="comment" rows="5" required aria-describedby="comment-body-error comment-count")
+          p#comment-body-error.field__error(data-error-for="comment")
+
+        //- Honeypot for spam bots. Hidden from people and screen readers; bots fill it in.
+        .hp-field(aria-hidden="true")
+          label(for="comment-website") Leave this field empty
+          input#comment-website(type="text" name="website" tabindex="-1" autocomplete="off")
+
+        button.btn.btn--green.btn--block(type="submit" data-submit)
+          span.btn__spinner(aria-hidden="true")
+          span.btn__text Post comment
+
+        p.form-success(data-form-success role="status" tabindex="-1" hidden)
+
+      p.form-note Comments are public. Please be kind &mdash; and no personal info.
+
+    //- ===== LIST =====
+    section.comment-list-card(aria-labelledby="list-title" aria-busy="true" data-comment-region)
+      .comment-list-head
+        h2#list-title.card-title What neighbors are saying
+        p.comment-total(data-comment-total)
+
+      .list-alert(data-list-alert role="alert" hidden)
+        p.list-alert__text(data-list-alert-text)
+        button.btn.btn--outline-dark.btn--small(type="button" data-retry) Try again
+
+      ol.comment-list(data-comment-list)
+        //- Skeleton placeholders while the first page loads.
+        each n in [1, 2, 3]
+          li.comment.comment--skeleton(aria-hidden="true")
+            span.comment__avatar
+            .comment__main
+              span.skeleton-line.skeleton-line--short
+              span.skeleton-line
+              span.skeleton-line
+
+      nav.pagination(aria-label="Comment pages" data-pagination hidden)
+        button.btn.btn--outline-dark.btn--small(type="button" data-page-prev)
+          span(aria-hidden="true") &larr;
+          |  Newer
+        p.pagination__status(data-page-status aria-live="polite")
+        button.btn.btn--outline-dark.btn--small(type="button" data-page-next)
+          | Older 
+          span(aria-hidden="true") &rarr;
+
+      noscript
+        p.list-alert Please enable JavaScript to read and post comments.

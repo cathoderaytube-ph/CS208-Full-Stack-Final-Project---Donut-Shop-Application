@@ -1,6 +1,25 @@
 extends layout
 
+//- improved for customers: on-brand, helpful links, and NO stack trace
+//- full error is logged in the terminal by app.js for debugging
 block content
-  h1= message
-  h2= error.status
-  pre #{error.stack}
+  section.error-page(aria-labelledby="error-title")
+    .container.error-page__inner
+      svg.error-page__donut(viewBox="0 0 64 64" aria-hidden="true" focusable="false")
+        circle(cx="32" cy="32" r="28")
+        circle(cx="32" cy="32" r="10")
+      p.eyebrow.eyebrow--dark
+        if error && error.status === 404
+          | Error 404 &middot; Page not found
+        else
+          | Error #{error && error.status ? error.status : 500} &middot; Something went wrong
+      h1#error-title.page-title.page-title--dark
+        if error && error.status === 404
+          | This page has a hole in it.
+        else
+          | Our fryer hiccuped.
+      p.error-page__msg= message
+      nav.error-page__actions(aria-label="Helpful links")
+        a.btn.btn--green(href="/") Back to home
+        a.btn.btn--outline-dark(href="/menu") See the menu
+        a.btn.btn--outline-dark(href="/comments") Leave a comment

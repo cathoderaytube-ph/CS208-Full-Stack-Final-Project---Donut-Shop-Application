@@ -1,7 +1,87 @@
+include mixins
+
+- const navLinks = [{ id: 'home', href: '/', label: 'Home' }, { id: 'menu', href: '/menu', label: 'Menu' }, { id: 'about', href: '/about', label: 'Our Story' }, { id: 'comments', href: '/comments', label: 'Comments' }]
+
 doctype html
-html
+html(lang="en")
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
-  body
-    block content
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title ? `${title} | Downtown Donuts` : 'Downtown Donuts | Family-Owned Donuts & Coffee Since 1992'
+    meta(name="description" content='Downtown Donuts is a family-owned donut and coffee shop serving the downtown community since 1992. Handcrafted donuts, locally roasted coffee, and online ordering.')
+    meta(name="theme-color" content="#10291D")
+    link(rel="icon" href="/images/favicon.svg" type="image/svg+xml")
+    //- Brand fonts (Brand Guidelines p.3): Italianno for the company name only, Montserrat Regular (+ Italic) for everything else.
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap")
+    link(rel="stylesheet" href="/stylesheets/reset.css")
+    link(rel="stylesheet" href="/stylesheets/style.css")
+    script(src="/javascripts/main.js" defer)
+    script(src="/javascripts/api.js" defer)
+    block scripts
+
+  body(class=`page-${page || 'error'}` data-hours=JSON.stringify(site.hours))
+    a.skip-link(href="#main") Skip to main content
+
+    header.site-header
+      .container.site-header__inner
+        a.site-header__brand(href="/" aria-label="Downtown Donuts, home")
+          +logo('on-dark')
+        button.nav-toggle(type="button" aria-expanded="false" aria-controls="site-nav")
+          span.nav-toggle__bars(aria-hidden="true")
+          span.visually-hidden Open main menu
+        nav#site-nav.site-nav(aria-label="Main")
+          ul.site-nav__list
+            each link in navLinks
+              li
+                a.site-nav__link(href=link.href aria-current=(page === link.id ? 'page' : false))= link.label
+          a.btn.btn--saffron.site-nav__order(href="/#order" data-order-open) Order Online
+
+    main#main(tabindex="-1")
+      block content
+
+    footer.site-footer
+      .container.site-footer__grid
+        .site-footer__brand
+          +logo('on-dark')
+          p.site-footer__tag Handcrafted donuts and locally roasted coffee for the downtown community since 1992.
+        section.site-footer__col(aria-labelledby="footer-hours")
+          h2#footer-hours.site-footer__heading Hours
+          +hoursList
+          +openStatus
+        section.site-footer__col(aria-labelledby="footer-visit")
+          h2#footer-visit.site-footer__heading Visit
+          address.site-footer__address
+            | #{site.address.street}
+            br
+            | #{site.address.city}
+            br
+            a(href=site.phoneHref)= site.phone
+          a.text-link(href=site.directionsUrl target="_blank" rel="noopener noreferrer")
+            | Get directions
+            span.visually-hidden  (opens in a new tab)
+        nav.site-footer__col(aria-labelledby="footer-explore")
+          h2#footer-explore.site-footer__heading Explore
+          ul.site-footer__links
+            each link in navLinks
+              li: a(href=link.href)= link.label
+            each s in site.social
+              li
+                a(href=s.url target="_blank" rel="noopener noreferrer")
+                  | #{s.service}
+                  span.visually-hidden  (opens in a new tab)
+      .container.site-footer__bottom
+        p &copy; #{year} Downtown Donuts. Family-owned since 1992.
+        p.site-footer__credit Website prototype &middot; photography generated with Microsoft Copilot (placeholder)
+
+    //- Native <dialog>: gives focus trapping + Escape-to-close for free when opened with showModal().
+    dialog#order-dialog.order-dialog(aria-labelledby="order-dialog-title" aria-describedby="order-dialog-desc")
+      .order-dialog__inner
+        button.order-dialog__close(type="button" data-order-close)
+          span(aria-hidden="true") &times;
+          span.visually-hidden Close
+        span.order-dialog__eyebrow Delivery &amp; pickup
+        h2#order-dialog-title.order-dialog__title Order online
+        p#order-dialog-desc Get fresh donuts and coffee delivered from our kitchen to your door. Pick your favorite service:
+        +orderLinks('stacked')
