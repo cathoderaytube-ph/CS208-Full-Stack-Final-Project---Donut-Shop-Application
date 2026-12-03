@@ -5,23 +5,27 @@ let connection = null; // This variable is 'closed over'
 
 function createDbConnection() {
     if (!connection) {
-        connection = mysql.createConnection({
+        const conn = mysql.createConnection({
             host: 'localhost',
             user: 'root',
             password: '12345',
             database: 'cs208demo'
         });
+        connection = conn;
 
         // Without this listener, a lost connection crashes Node.
         // Resetting to null makes the next request open a fresh connection.
-        connection.on('error', err => {
+        conn.on('error', err => {
             console.error('Database connection error:', err.code);
-            connection = null;
+            if (connection === conn) {
+                connection = null;
+            }
         });
 
-        connection.connect(err => {
+        conn.connect(err => {
             if (err) {
-                console.error('Error connecting to database:', err);
+                console.error('Error connecting to database:', err.code);
+                if (connection === conn) connection = null; // retry on next request
                 // Handle error appropriately, e.g., exit process
             } else {
                 console.log('Database connected!');

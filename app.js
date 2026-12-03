@@ -4,8 +4,6 @@ const { dbMiddleware} = require('./bin/db');
 
 const indexRouter = require('./routes/index');
 const createError = require('http-errors');
-const cookieParser = require('cookie-parser');
-const logger = require('morgan');
 
 const site = require('./data/site');
 const commentsRouter = require('./routes/comments');
@@ -60,9 +58,7 @@ app.use(function requestLogger(req, res, next) {
 // Anything bigger is stopped here and turned into a friendly 413 below.
 app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
-app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
-app.use(dbMiddleware);
 
 // Routes
 app.use('/', indexRouter);
@@ -75,7 +71,13 @@ app.use(function(req, res, next) {
 
 // Central error handler. Never sends stack traces or raw error codes to the browser
 app.use(function(err, req, res, next) {
-  const status = err.status || err.statusCode || 500;
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const raw = err.status || err.statusCode || 500;
+  const status = Number.isInteger(raw) && raw >= 400 && raw < 600 ? raw : 500;
+
   if (status >= 500) console.error('[server error]', err);
 
   const friendly = {
