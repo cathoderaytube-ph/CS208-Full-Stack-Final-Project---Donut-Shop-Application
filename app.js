@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('path');
-const { dbMiddleware} = require('./bin/db');
+// const { dbMiddleware} = require('./bin/db');
 
 
 const indexRouter = require('./routes/index');
@@ -13,6 +13,7 @@ const createCommentsRouter = require('./routes/comments');
 
 function createApp({ pool } = {}) {
   const app = express();
+  const db = pool || require('./db');
 
   // View engine setup
   app.set('views', path.join(__dirname, 'views'));
@@ -26,8 +27,9 @@ function createApp({ pool } = {}) {
   app.use(express.urlencoded({ extended: false, limit: '20kb' }));
   app.use(cookieParser());
   app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
-  app.use(dbMiddleware);
+  // app.use(dbMiddleware);
   app.use('/', indexRouter);
+  app.use('/api/comments', createCommentsRouter(db));
 
   // Values every template can use
   app.locals.site = site;
@@ -92,4 +94,4 @@ function createApp({ pool } = {}) {
   return app;
 }
 
-module.exports = app;
+module.exports = createApp;
