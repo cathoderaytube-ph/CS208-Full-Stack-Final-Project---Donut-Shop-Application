@@ -1,56 +1,30 @@
-var express = require('express');
-var router = express.Router();
+/**
+ * Page routes. Each one renders a Pug template from /views.
+ * `page` drives the active state in the navigation (aria-current="page").
+ */
 
-/* GET home page. */
-router.get('/', function(req, res, next){
-  try {
-    req.db.query('SELECT * FROM todos;', (err, results) => {
-      if (err) {
-        console.error('Error fetching todos:', err);
-        return res.status(500).send('Error fetching todos');
-      }
-      res.render('index', { title: 'My Simple TODO', todos: results });
-    });
-  } catch (error) {
-    console.error('Error fetching items:', error);
-    res.status(500).send('Error fetching items');
-  }
+const express = require('express');
+const menu = require('../data/menu')
+
+const router = express.Router();
+
+router.get('/', function (req, res) {
+  res.render('index', {
+    page: 'home',
+    featured: menu.donuts.filter((d) => ['Classic Glazed', 'Maple Bacon Bar', 'Boston Cream'].includes(d.name))
+  });
 });
 
-router.post('/create', function (req, res, next) {
-    const { task } = req.body;
-    try {
-      req.db.query('INSERT INTO todos (task) VALUES (?);', [task], (err, results) => {
-        if (err) {
-          console.error('Error adding todo:', err);
-          return res.status(500).send('Error adding todo');
-        }
-        console.log('Todo added successfully:', results);
-        // Redirect to the home page after adding
-        res.redirect('/');
-      });
-    } catch (error) {
-      console.error('Error adding todo:', error);
-      res.status(500).send('Error adding todo');
-    }
+router.get('/menu', function (req, res) {
+  res.render('menu', { title: 'Menu', page: 'menu', menu });
 });
 
-router.post('/delete', function (req, res, next) {
-    const { id } = req.body;
-    try {
-      req.db.query('DELETE FROM todos WHERE id = ?;', [id], (err, results) => {
-        if (err) {
-          console.error('Error deleting todo:', err);
-          return res.status(500).send('Error deleting todo');
-        }
-        console.log('Todo deleted successfully:', results);
-        // Redirect to the home page after deletion
-        res.redirect('/');
-    });
-    }catch (error) {
-        console.error('Error deleting todo:', error);
-        res.status(500).send('Error deleting todo:');
-    }
+router.get('/about', function (req, res) {
+  res.render('about', { title: 'Our Story', page: 'about' });
+});
+
+router.get('/comments', function (req, res) {
+  res.render('comments', { title: 'Customer Comments', page: 'comments' });
 });
 
 module.exports = router;
