@@ -4,7 +4,12 @@ const { dbMiddleware} = require('./bin/db');
 
 
 const indexRouter = require('./routes/index');
-//add more handlers here
+const createError = require('http-errors');
+const cookieParser = require('cookie-parser');
+const logger = require('morgan');
+
+const site = require('./data/site');
+const createCommentsRouter = require('./routes/comments');
 
 const app = express();
 
