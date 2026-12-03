@@ -12,6 +12,13 @@ function createDbConnection() {
             database: 'cs208demo'
         });
 
+        // Without this listener, a lost connection crashes Node.
+        // Resetting to null makes the next request open a fresh connection.
+        connection.on('error', err => {
+            console.error('Database connection error:', err.code);
+            connection = null;
+        });
+
         connection.connect(err => {
             if (err) {
                 console.error('Error connecting to database:', err);

@@ -17,9 +17,14 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'pug');
 app.disable('x-powered-by'); // don't advertise the framework
 
-// Security headers (hand-written instead of pulling in helmet).
-// The Content-Security-Policy only allows scripts from our own origin, so even if
-// a malicious <script> slipped into a comment, the browser would refuse to run it.
+// Values every template can use
+app.locals.site = site;
+app.locals.year = new Date().getFullYear();
+app.locals.yearsServing = app.locals.year - site.founded;
+app.locals.formatPrice = (n) => `$${Number(n).toFixed(2)}`;
+
+// Security headers
+// If a malicious <script> slipped into a comment, the browser would refuse to run it.
 app.use(function(req, res, next) {
   res.set({
     'Content-Security-Policy': [
@@ -41,9 +46,14 @@ app.use(function(req, res, next) {
   next();
 });
 
-if (process.env.NODE_ENV !== 'test') {
-  app.use(logger('dev'));
-}
+// Minimal request logger
+app.use(function requestLogger(req, res, next) {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} - ${Date.now() - start} ms`);
+  });
+  next();
+});
 
 // Body parsers with a size cap. 20 KB comfortably fits a valid comment and lets a
 // 10,000-character paste reach our validator (which gives a specific message).
@@ -56,14 +66,14 @@ app.use(dbMiddleware);
 
 // Routes
 app.use('/', indexRouter);
-app.use('/api/comments', commentsRouter);
+app.use('/api/comments', dbMiddleware, commentsRouter);
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// Central error handler. Never sends stack traces or raw error codes to the browser for customers to see
+// Central error handler. Never sends stack traces or raw error codes to the browser
 app.use(function(err, req, res, next) {
   const status = err.status || err.statusCode || 500;
   if (status >= 500) console.error('[server error]', err);
@@ -85,7 +95,9 @@ app.use(function(err, req, res, next) {
     return res.status(status).json({ error: message });
   }
 
-  res.status(status).render('error', { title: status === 404 ? 'Page not found' : 'Oops', status, message });
+  return res.status(status).render('error', { 
+    title: status === 404 ? 'Page not found' : 'Oops', status, message 
+  });
 });
 
 module.exports = app;
