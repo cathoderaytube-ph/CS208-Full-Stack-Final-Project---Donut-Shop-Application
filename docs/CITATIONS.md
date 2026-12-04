@@ -5,7 +5,7 @@
 - **Downtown Donuts Brand Guidelines** (`BrandGuidelines.pdf`) — client-provided: palette, typography, logo usage.
 - **Downtown Donuts menu** (`downtown_donuts_menu.pdf`) — client-provided: items, prices, hours, contact details, catering info (transcribed into `data/menu.js` and `data/site.js`).
 
-## Packages (same as the starter's package.json)
+## Packages
 | Package | Use |
 |---|---|
 | express | Web framework, routing, JSON/urlencoded body parsing, static files |
@@ -23,7 +23,7 @@ No CSS frameworks and no front-end JavaScript libraries.
 - `public/images/hero-donuts`, `storefront`, `baker-twists`, `barista` (`.jpg` and `-sm.jpg`) were **generated with Microsoft Copilot** as placeholder photography, to be replaced with real photos before launch.
 - Logo mark, donut icons and favicon are hand-written SVG, recreated from the brand guide.
 
-## References consulted (no code copied verbatim)
+## References consulted
 - Josh W. Comeau, "A Modern CSS Reset" — https://www.joshwcomeau.com/css/custom-css-reset/
 - MDN Web Docs — `<dialog>`, `fetch`/`AbortController`, `IntersectionObserver`, `prefers-reduced-motion`, Content-Security-Policy — https://developer.mozilla.org/
 - Express 5 documentation — error handling, `express.json`, `express.static`, migration guide — https://expressjs.com/

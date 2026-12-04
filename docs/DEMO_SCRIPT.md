@@ -1,8 +1,7 @@
-# Demo Script (about 10 minutes)
-
+# Demo Script
 Start: `npm start`, open http://localhost:3000. Use devtools device mode for mobile.
 
-## 1. Brand and responsive design (2 min)
+## 1. Brand and responsive design
 1. **Home**: hero, "Open now" badge, marquee, featured donuts, order band, latest comments, visit section.
 2. Phone width: hamburger opens with Enter, **Escape** closes it and focus returns to the button.
 3. **Order Online** (header): dialog opens, Tab stays inside, **Escape** closes.
@@ -10,10 +9,10 @@ Start: `npm start`, open http://localhost:3000. Use devtools device mode for mob
 5. **Our Story**: timeline (alternating on desktop, single column on phones) and count-up stats.
 6. Visit `/nope`: on-brand 404 page, no stack trace.
 
-## 2. Keyboard only (1 min)
+## 2. Keyboard only
 Reload and press Tab: "Skip to main content" → logo → nav links → Order Online → page content. Focus is always visible.
 
-## 3. Comments: the full-stack feature (4 min)
+## 3. Comments: the full-stack feature
 1. Post a comment: it appears at the top with "just now" (server timestamp) and a highlight.
 2. **Older →**: "Page 2 of 3", ten per page, newest first.
 3. Edge cases:
@@ -36,8 +35,8 @@ curl -s -X POST localhost:3000/api/comments -H 'Content-Type: application/json' 
 curl -s 'localhost:3000/api/comments?page=2'
 ```
 
-## 4. Trace the data flow (2 min)
+## 4. Trace the data flow
 README section 3: `comments.js` submit → `api.js requestJSON` → `app.js` body limit → `dbMiddleware` (`req.db`) → `routes/comments.js` POST (validation → rate limit → in-flight lock → duplicate check → INSERT → read back) → JSON 201 → `loadPage(1)` → `renderComment()` with `textContent`.
 
-## 5. Tests (30 s)
+## 5. Tests
 `node --test test/validation.test.js` → 12 passing.
